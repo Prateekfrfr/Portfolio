@@ -5,6 +5,7 @@ import { Command } from "cmdk";
 
 const email = "jhaprateek2503@gmail.com";
 const github = "https://github.com/Prateekfrfr";
+const resume = "/resume.pdf";
 
 function subscribeToPlatform() {
   return () => undefined;
@@ -90,6 +91,7 @@ export function CommandPalette() {
             <Command.Group heading="Actions">
               <Command.Item onSelect={copyEmail}>{copied ? "Email copied" : "Copy email"}</Command.Item>
               <Command.Item onSelect={() => openExternal(github)}>Open GitHub</Command.Item>
+              <Command.Item onSelect={() => openExternal(resume)}>Open résumé</Command.Item>
               <Command.Item onSelect={replayHero}>Replay hero graph</Command.Item>
             </Command.Group>
           </Command.List>

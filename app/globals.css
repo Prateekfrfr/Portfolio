@@ -102,7 +102,8 @@ summary:focus-visible {
 
 .main-nav a,
 .theme-toggle,
-.mobile-menu summary {
+.mobile-menu summary,
+.resume-link {
   color: var(--secondary);
   font: inherit;
   font-size: 15px;
@@ -110,13 +111,33 @@ summary:focus-visible {
 
 .main-nav a:hover,
 .theme-toggle:hover,
-.mobile-menu summary:hover {
+.mobile-menu summary:hover,
+.resume-link:hover {
   color: var(--text);
 }
 
 .header-tools {
   justify-self: end;
   gap: 18px;
+}
+
+.resume-link {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  padding: 0 13px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  color: var(--text);
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.resume-link:hover {
+  background: var(--raised);
+}
+
+.resume-link:active {
+  transform: scale(0.98);
 }
 
 .command-trigger,
@@ -1756,7 +1777,7 @@ summary:focus-visible {
   }
 
   .header-tools {
-    gap: 8px;
+    gap: 6px;
   }
 
   .command-trigger {
@@ -1764,11 +1785,7 @@ summary:focus-visible {
   }
 
   .command-trigger-mobile {
-    display: inline-flex;
-    min-height: 38px;
-    align-items: center;
-    padding-inline: 8px;
-    font-size: 11px;
+    display: none;
   }
 
   .theme-toggle {
@@ -1778,6 +1795,12 @@ summary:focus-visible {
   .mobile-menu summary {
     padding: 9px 10px;
     font-size: 14px;
+  }
+
+  .resume-link {
+    min-height: 36px;
+    padding-inline: 9px;
+    font-size: 13px;
   }
 
   .hero {

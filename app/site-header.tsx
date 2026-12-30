@@ -20,6 +20,7 @@ export function SiteHeader({ basePath = "" }: { basePath?: string }) {
       <div className="header-tools">
         <CommandPalette />
         <ThemeToggle />
+        <a className="resume-link" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a>
         <details className="mobile-menu">
           <summary>Menu</summary>
           <nav aria-label="Mobile navigation">
