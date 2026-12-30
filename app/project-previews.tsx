@@ -2,6 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { portfolioEase } from "./motion-ease";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const stages = ["Diff", "Consumers", "Contracts", "Tests"] as const;
 type Stage = (typeof stages)[number];
@@ -71,7 +76,40 @@ function StageContent({ stage }: { stage: Stage }) {
 export function ImpactPreview() {
   const [stage, setStage] = useState<Stage>("Consumers");
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
+  const preview = useRef<HTMLDivElement>(null);
   const selectedIndex = stages.indexOf(stage);
+
+  useEffect(() => {
+    const element = preview.current;
+    if (!element) return;
+    const desktopMotion = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    let trigger: ScrollTrigger | undefined;
+    const setup = () => {
+      trigger?.kill();
+      trigger = undefined;
+      if (!desktopMotion.matches) return;
+      trigger = ScrollTrigger.create({
+        trigger: element,
+        pin: element,
+        start: "top 108px",
+        end: () => `+=${Math.max(window.innerHeight * 1.45, 1200)}`,
+        scrub: 0.25,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: ({ progress }) => {
+          const next = stages[Math.min(stages.length - 1, Math.floor(progress * stages.length))];
+          setStage((current) => current === next ? current : next);
+        },
+      });
+      ScrollTrigger.refresh();
+    };
+    setup();
+    desktopMotion.addEventListener("change", setup);
+    return () => {
+      desktopMotion.removeEventListener("change", setup);
+      trigger?.kill();
+    };
+  }, []);
 
   function handleTabKey(event: KeyboardEvent<HTMLButtonElement>) {
     let nextIndex = selectedIndex;
@@ -86,7 +124,7 @@ export function ImpactPreview() {
   }
 
   return (
-    <div className="window impact-window" aria-label="ImpactGraph sample pull request preview">
+    <div ref={preview} className="window impact-window" aria-label="ImpactGraph sample pull request preview">
       <div className="window-topbar">
         <div className="preview-tabs" role="tablist" aria-label="ImpactGraph preview stages">
           {stages.map((name, index) => (
@@ -199,27 +237,47 @@ const statusTicks = Array.from({ length: 42 }, (_, index) => index);
 
 export function PulsePreview() {
   const [outage, setOutage] = useState(false);
-  const [lineReady, setLineReady] = useState(false);
+  const preview = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const frame = window.requestAnimationFrame(() => setLineReady(true));
-    return () => window.cancelAnimationFrame(frame);
+    const root = preview.current;
+    if (!root) return;
+    const line = root.querySelector<SVGPathElement>(".chart-line");
+    const ticks = root.querySelectorAll<HTMLElement>(".uptime-ticks i");
+    if (!line) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.set(ticks, { scaleY: 1, transformOrigin: "center bottom" });
+      gsap.set(line, { strokeDashoffset: 0 });
+      return;
+    }
+    gsap.set(ticks, { scaleY: 0.4, transformOrigin: "center bottom" });
+    gsap.set(line, { strokeDasharray: 1, strokeDashoffset: 1 });
+    const context = gsap.context(() => {
+      const timeline = gsap.timeline({
+        paused: true,
+        scrollTrigger: { trigger: root, start: "top 82%", once: true },
+      });
+      timeline
+        .to(ticks, { scaleY: 1, duration: 0.34, stagger: 0.007, ease: portfolioEase })
+        .to(line, { strokeDashoffset: 0, duration: 0.9, ease: portfolioEase }, "-=0.12");
+    }, root);
+    return () => context.revert();
   }, []);
 
   return (
-    <div className="window pulse-window" role="group" aria-label="PulseCheck sample status page">
+    <div ref={preview} className="window pulse-window" role="group" aria-label="PulseCheck sample status page">
       <div className="window-topbar">
         <span className="preview-pill">Status page</span><span className="sample-label">Sample data</span>
       </div>
       <div className="status-service">
         <div className="status-heading"><span><i className={`status-dot ${outage ? "warning" : "healthy"}`} />Public API</span><code>{outage ? "Outage" : "Healthy"}</code></div>
-        <div className={`uptime-ticks ${outage ? "api-outage-ticks" : ""}`} aria-label="Sample uptime history">{statusTicks.map((tick) => <i key={tick} style={{ animationDelay: `${tick * 7}ms` }} />)}</div>
+        <div className={`uptime-ticks ${outage ? "api-outage-ticks" : ""}`} aria-label="Sample uptime history">{statusTicks.map((tick) => <i key={tick} />)}</div>
       </div>
       <div className="status-service">
         <div className="status-heading"><span><i className="status-dot warning" />Webhooks</span><code>Degraded</code></div>
-        <div className="uptime-ticks webhook-ticks" aria-label="Sample uptime history with a recent incident">{statusTicks.map((tick) => <i key={tick} style={{ animationDelay: `${tick * 7}ms` }} />)}</div>
+        <div className="uptime-ticks webhook-ticks" aria-label="Sample uptime history with a recent incident">{statusTicks.map((tick) => <i key={tick} />)}</div>
       </div>
-      <div className={`response-chart ${lineReady ? "is-ready" : ""} ${outage ? "is-outage" : ""}`}>
+      <div className={`response-chart ${outage ? "is-outage" : ""}`}>
         <div><span>Response time, last hour</span><code>{outage ? "public API" : "webhooks"}</code></div>
         <svg viewBox="0 0 460 120" preserveAspectRatio="none" role="img" aria-label={outage ? "Sample response-time line rising during a simulated public API outage" : "Sample webhook response-time line with a late rise"}>
           <path className="chart-grid" d="M0 28H460M0 65H460M0 102H460" />

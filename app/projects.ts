@@ -1,10 +1,12 @@
 export type PortfolioProject = {
+  slug: string;
   number: string;
   name: string;
   discipline: string;
   summary: string;
   stack: string[];
   href: string;
+  demoUrl?: string;
   demoVideo?: string;
   visual: "impact" | "arena" | "pulse";
   notes: string[];
@@ -12,6 +14,7 @@ export type PortfolioProject = {
 
 export const projects: PortfolioProject[] = [
   {
+    slug: "impactgraph",
     number: "01",
     name: "ImpactGraph",
     discipline: "Developer tooling · Code impact",
@@ -19,6 +22,7 @@ export const projects: PortfolioProject[] = [
       "A GitHub pull request analyzer that traces changed code into its consumers, exported contracts, and likely tests, so reviewers can see more of a change than the diff alone.",
     stack: ["Next.js", "TypeScript", "PostgreSQL + pgvector", "ts-morph", "Octokit", "Gemini"],
     href: "https://github.com/Prateekfrfr/impactgraph",
+    demoUrl: "https://impactgraph-one.vercel.app/",
     demoVideo: "/demos/impactgraph-demo.mp4",
     visual: "impact",
     notes: [
@@ -28,6 +32,7 @@ export const projects: PortfolioProject[] = [
     ],
   },
   {
+    slug: "code-golf-arena",
     number: "02",
     name: "Code Golf Arena",
     discipline: "Real-time systems · Multiplayer",
@@ -35,6 +40,7 @@ export const projects: PortfolioProject[] = [
       "A live code-golf arena where players meet in private rooms, solve the same challenge, compare compact solutions, and replay a round.",
     stack: ["Next.js", "TypeScript", "Socket.IO", "Monaco", "Docker", "PostgreSQL (optional)"],
     href: "https://github.com/Prateekfrfr/code-golf-arena",
+    demoUrl: "https://code-golf-arena.vercel.app/",
     demoVideo: "/demos/code-golf-arena-demo.mp4",
     visual: "arena",
     notes: [
@@ -44,6 +50,7 @@ export const projects: PortfolioProject[] = [
     ],
   },
   {
+    slug: "pulsecheck",
     number: "03",
     name: "PulseCheck",
     discipline: "Reliability engineering · Monitoring",
@@ -51,6 +58,7 @@ export const projects: PortfolioProject[] = [
       "An uptime and API reliability platform for checking endpoints, managing incidents, and sharing service health through public status pages.",
     stack: ["Next.js", "TypeScript", "Prisma", "Neon PostgreSQL", "Auth.js", "Google OAuth"],
     href: "https://github.com/Prateekfrfr/PulseCheck",
+    demoUrl: "https://pulse-check-rouge-sigma.vercel.app/",
     demoVideo: "/demos/pulsecheck-demo.mp4",
     visual: "pulse",
     notes: [

@@ -1,5 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
+import Link from "next/link";
+import { ViewTransition } from "react";
 import { ArenaPreview, ImpactPreview, PulsePreview } from "./project-previews";
 import { projects } from "./projects";
 
@@ -17,7 +19,9 @@ function ProjectLinks({ project }: { project: (typeof projects)[number] }) {
   return (
     <div className="project-actions">
       <a href={project.href} target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a>
+      {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a>}
       {hasDemo && <a href={project.demoVideo} target="_blank" rel="noopener noreferrer">Demo <span aria-hidden="true">↗</span></a>}
+      <Link href={`/work/${project.slug}`} prefetch>{"Case study"}<span aria-hidden="true"> ↗</span></Link>
     </div>
   );
 }
@@ -46,15 +50,21 @@ export function SelectedWork() {
       </div>
       <article className="impact-project">
         <div className="impact-project-heading"><ProjectCopy project={impact} /></div>
-        <ImpactPreview />
+        <ViewTransition name={`project-preview-${impact.slug}`} share="morph" default="none">
+          <ImpactPreview />
+        </ViewTransition>
       </article>
       <article className="project-row project-arena">
-        <ArenaPreview />
+        <ViewTransition name={`project-preview-${arena.slug}`} share="morph" default="none">
+          <ArenaPreview />
+        </ViewTransition>
         <ProjectCopy project={arena} />
       </article>
       <article className="project-row project-pulse">
         <ProjectCopy project={pulse} />
-        <PulsePreview />
+        <ViewTransition name={`project-preview-${pulse.slug}`} share="morph" default="none">
+          <PulsePreview />
+        </ViewTransition>
       </article>
     </section>
   );

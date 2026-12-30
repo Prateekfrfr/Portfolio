@@ -1,35 +1,16 @@
 import { HeroGraph } from "./hero-graph";
+import { HeadlineMotion } from "./headline-motion";
 import { ProfileSections } from "./profile-sections";
+import { SiteHeader } from "./site-header";
 import { SelectedWork } from "./selected-work";
-import { ThemeToggle } from "./theme-toggle";
-
-const navigation = [
-  { label: "Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-];
 
 export default function Home() {
   return (
     <main id="home" className="page-shell">
-      <header className="site-header">
-        <a className="wordmark" href="#home">Prateek Jha</a>
-        <nav className="main-nav" aria-label="Main navigation">
-          {navigation.map((item) => <a key={item.label} href={item.href}>{item.label}</a>)}
-        </nav>
-        <div className="header-tools">
-          <ThemeToggle />
-          <details className="mobile-menu">
-            <summary>Menu</summary>
-            <nav aria-label="Mobile navigation">
-              {navigation.map((item) => <a key={item.label} href={item.href}>{item.label}</a>)}
-            </nav>
-          </details>
-        </div>
-      </header>
+      <SiteHeader />
 
       <section className="hero" aria-labelledby="hero-title">
+        <HeadlineMotion />
         <div className="hero-copy">
           <h1 id="hero-title">I build tools that show what a code change touches</h1>
           <p className="hero-intro">

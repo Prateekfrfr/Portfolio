@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { MotionRuntime } from "./motion-runtime";
 import "./globals.css";
 
 const plexSans = localFont({
@@ -26,7 +27,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={plexSans.variable + " " + plexMono.variable}>
-      <body>{children}</body>
+      <body>
+        <MotionRuntime />
+        {children}
+      </body>
     </html>
   );
 }
