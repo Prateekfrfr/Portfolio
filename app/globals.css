@@ -281,8 +281,8 @@ summary:focus-visible {
   stroke-width: 3;
 }
 
-.trace-affected {
-  stroke: var(--affected);
+.trace-changed {
+  stroke: var(--changed);
 }
 
 .trace-tests {
@@ -353,6 +353,104 @@ summary:focus-visible {
 .test-one { top: 22%; left: 72%; }
 .test-two { top: 49%; left: 74%; }
 
+.graph-stage[data-scene-ready="true"] .repo-floor,
+.graph-stage[data-scene-ready="true"] .trace-lines,
+.graph-stage[data-scene-ready="true"] .file-card {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.impact-canvas {
+  position: absolute !important;
+  z-index: 4;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+}
+
+.file-controls {
+  position: absolute;
+  z-index: 7;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.graph-stage[data-scene-ready="true"] .file-controls {
+  visibility: visible;
+  opacity: 1;
+}
+
+.file-control {
+  position: absolute;
+  display: inline-flex;
+  min-height: 26px;
+  align-items: center;
+  padding: 4px 7px;
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+  background: var(--page);
+  color: var(--text);
+  cursor: pointer;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: clamp(9px, 0.8vw, 11px);
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.file-control-changed {
+  top: 57%;
+  left: 18%;
+  border-color: var(--changed);
+  color: var(--changed);
+}
+
+.file-control-middleware {
+  top: 34%;
+  left: 44%;
+  border-color: color-mix(in srgb, var(--affected) 65%, var(--page));
+  color: var(--affected);
+}
+
+.file-control-api {
+  top: 58%;
+  left: 47%;
+  border-color: color-mix(in srgb, var(--affected) 65%, var(--page));
+  color: var(--affected);
+}
+
+.file-control-dashboard {
+  top: 82%;
+  left: 47%;
+  border-color: color-mix(in srgb, var(--affected) 65%, var(--page));
+  color: var(--affected);
+}
+
+.file-control-middleware-test {
+  top: 36%;
+  left: 72%;
+  border-color: color-mix(in srgb, var(--tests) 65%, var(--page));
+  color: var(--tests);
+}
+
+.file-control-me-test {
+  top: 63%;
+  left: 74%;
+  border-color: color-mix(in srgb, var(--tests) 65%, var(--page));
+  color: var(--tests);
+}
+
+.file-control.is-active,
+.file-control:focus-visible {
+  background: var(--raised);
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .file-tag {
   position: absolute;
   top: calc(100% + 11px);
@@ -386,18 +484,61 @@ summary:focus-visible {
 }
 
 .graph-caption {
-  display: flex;
+  display: grid;
   min-height: 68px;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  gap: 5px 18px;
   padding: 14px 0 0 22px;
   border-top: 1px solid var(--hairline);
   color: var(--secondary);
   font-size: 14px;
 }
 
+.graph-caption > span:first-child {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.graph-file-explanation {
+  grid-column: 1;
+  grid-row: 2;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.replay-button,
+.mobile-file-toggle {
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 5px;
+}
+
+.replay-button {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.replay-button:hover,
+.mobile-file-toggle:hover {
+  text-decoration-color: var(--affected);
+}
+
+.mobile-file-toggle {
+  display: none;
+}
+
 .graph-legend {
+  grid-column: 3;
+  grid-row: 1 / span 2;
   display: flex;
   flex-wrap: wrap;
   gap: 18px;
@@ -1198,6 +1339,16 @@ summary:focus-visible {
   }
 }
 
+@media (max-width: 760px) {
+  .section-heading {
+    display: block;
+  }
+
+  .section-heading p {
+    margin-top: 12px;
+  }
+}
+
 @media (max-width: 600px) {
   .page-shell {
     width: calc(100% - 40px);
@@ -1302,6 +1453,22 @@ summary:focus-visible {
     display: block;
   }
 
+  .file-control:not(.file-control-changed) {
+    display: none;
+  }
+
+  .graph-stage[data-show-paths="true"] .file-control:not(.file-control-changed) {
+    display: inline-flex;
+  }
+
+  .file-control {
+    min-height: 24px;
+    max-width: 142px;
+    overflow: hidden;
+    font-size: 8px;
+    text-overflow: ellipsis;
+  }
+
   .graph-caption {
     min-height: 0;
     align-items: flex-start;
@@ -1309,6 +1476,14 @@ summary:focus-visible {
     gap: 14px;
     padding: 15px 0 0;
     font-size: 13px;
+  }
+
+  .graph-file-explanation {
+    font-size: 12px;
+  }
+
+  .mobile-file-toggle {
+    display: inline-flex;
   }
 
   .graph-legend {
