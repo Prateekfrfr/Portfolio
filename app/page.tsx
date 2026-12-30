@@ -1,4 +1,6 @@
 import { SelectedWork } from "./selected-work";
+import { ProfileSections } from "./profile-sections";
+import { ThemeToggle } from "./theme-toggle";
 
 const navigation = [
   { label: "Home", href: "#home" },
@@ -25,9 +27,12 @@ export default function Home() {
           ))}
         </nav>
 
-        <a className="header-note" href="#contact">
-          Let&apos;s talk <span aria-hidden="true">↗</span>
-        </a>
+        <div className="header-tools">
+          <ThemeToggle />
+          <a className="header-note" href="#contact">
+            Let&apos;s talk <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </header>
 
       <section className="hero" aria-labelledby="hero-title">
@@ -97,6 +102,7 @@ export default function Home() {
       </section>
 
       <SelectedWork />
+      <ProfileSections />
     </main>
   );
 }
