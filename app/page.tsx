@@ -1,3 +1,5 @@
+import { SelectedWork } from "./selected-work";
+
 const navigation = [
   { label: "Home", href: "#home" },
   { label: "Work", href: "#work" },
@@ -93,6 +95,8 @@ export default function Home() {
           </p>
         </aside>
       </section>
+
+      <SelectedWork />
     </main>
   );
 }
