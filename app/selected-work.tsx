@@ -2,7 +2,8 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import Link from "next/link";
 import { ViewTransition } from "react";
-import { ArenaPreview, ImpactPreview, PulsePreview } from "./project-previews";
+import { ArenaPreview, ImpactPreview, PulsePreview, ScreenwavePreview } from "./project-previews";
+import { HeroGraph } from "./hero-graph";
 import { projects } from "./projects";
 
 function EngineeringNotes({ project }: { project: (typeof projects)[number] }) {
@@ -41,7 +42,7 @@ function ProjectCopy({ project }: { project: (typeof projects)[number] }) {
 }
 
 export function SelectedWork() {
-  const [impact, arena, pulse] = projects;
+  const [impact, arena, pulse, screenwave] = projects;
   return (
     <section id="work" className="work-section" aria-labelledby="work-title">
       <div className="section-heading">
@@ -50,9 +51,10 @@ export function SelectedWork() {
       </div>
       <article className="impact-project">
         <div className="impact-project-heading"><ProjectCopy project={impact} /></div>
-        <ViewTransition name={`project-preview-${impact.slug}`} share="morph" default="none">
-          <ImpactPreview />
-        </ViewTransition>
+        <div className="impact-project-visuals">
+          <ViewTransition name={`project-preview-${impact.slug}`} share="morph" default="none"><ImpactPreview /></ViewTransition>
+          <HeroGraph />
+        </div>
       </article>
       <article className="project-row project-arena">
         <ViewTransition name={`project-preview-${arena.slug}`} share="morph" default="none">
@@ -65,6 +67,10 @@ export function SelectedWork() {
         <ViewTransition name={`project-preview-${pulse.slug}`} share="morph" default="none">
           <PulsePreview />
         </ViewTransition>
+      </article>
+      <article className="project-row project-screenwave">
+        <ViewTransition name={`project-preview-${screenwave.slug}`} share="morph" default="none"><ScreenwavePreview /></ViewTransition>
+        <ProjectCopy project={screenwave} />
       </article>
     </section>
   );

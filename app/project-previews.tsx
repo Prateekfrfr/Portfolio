@@ -291,3 +291,40 @@ export function PulsePreview() {
     </div>
   );
 }
+
+const storyNodes = [
+  { id: "character-a", name: "CHARACTER", type: "character", x: 78, y: 76 },
+  { id: "location", name: "LOCATION", type: "scene", x: 236, y: 54 },
+  { id: "object", name: "OBJECT", type: "object", x: 390, y: 78 },
+  { id: "event", name: "STORY BEAT", type: "event", x: 165, y: 176 },
+  { id: "character-b", name: "CHARACTER", type: "character", x: 340, y: 186 },
+];
+
+export function ScreenwavePreview() {
+  return (
+    <div className="window screenwave-window" role="img" aria-label="Illustration of screenplay passages becoming a connected story graph">
+      <div className="window-topbar"><span className="preview-pill">Sceneweave · Story workspace</span><span className="sample-label">SCRIPT / GRAPH</span></div>
+      <div className="screenwave-workspace">
+        <div className="screenplay-page">
+          <div className="screenplay-page-head"><span>SCREENPLAY</span><i>•••</i></div>
+          <p className="slugline">SCENE HEADING</p>
+          <p className="script-direction">Action and dialogue remain in the shared script while story elements are identified.</p>
+          <p className="character-cue">CHARACTER</p>
+          <p className="dialogue-line">Dialogue passage selected for story analysis.</p>
+          <p className="character-cue">CHARACTER</p>
+          <p className="dialogue-line">Related passage in the screenplay.</p>
+          <div className="script-highlight">A relevant passage is linked to extracted story entities.</div>
+        </div>
+        <div className="story-graph" aria-hidden="true">
+          <svg viewBox="0 0 460 250" preserveAspectRatio="none">
+            <path d="M78 76Q165 35 236 54T390 78M78 76Q98 138 165 176T340 186M236 54Q245 124 340 186M390 78Q358 136 340 186M236 54Q186 110 165 176" />
+            <path className="story-graph-flow" d="M78 76Q165 35 236 54T390 78" />
+          </svg>
+          {storyNodes.map((node, index) => <span key={node.id} className={`story-node story-node-${node.type}`} style={{ left: `${node.x / 4.6}%`, top: `${node.y / 2.5}%`, animationDelay: `${index * 120}ms` }}><i />{node.name}</span>)}
+          <span className="story-graph-label">NARRATIVE MAP <b>05 NODES</b></span>
+        </div>
+      </div>
+      <div className="screenwave-footer"><span><i />Collaborative screenplay</span><span>Passage → entity → relationship</span></div>
+    </div>
+  );
+}
