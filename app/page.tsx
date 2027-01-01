@@ -1,4 +1,4 @@
-import { HeroGraph } from "./hero-graph";
+import { HeroConstellation } from "./hero-constellation";
 import { HeadlineMotion } from "./headline-motion";
 import { ProfileSections } from "./profile-sections";
 import { SiteHeader } from "./site-header";
@@ -12,7 +12,8 @@ export default function Home() {
       <section className="hero" aria-labelledby="hero-title">
         <HeadlineMotion />
         <div className="hero-copy">
-          <h1 id="hero-title">I build tools that show what a code change touches</h1>
+          <p className="hero-eyebrow">Software engineer · Delhi, India</p>
+          <h1 id="hero-title">I build software that makes complex systems easier to work with.</h1>
           <p className="hero-intro">
             I&apos;m Prateek Jha, a full-stack developer and computer science student at MAIT, class of 2028. Open to software engineering internships.
           </p>
@@ -21,7 +22,7 @@ export default function Home() {
             <a className="button button-secondary" href="#contact">Get in touch</a>
           </div>
         </div>
-        <HeroGraph />
+        <HeroConstellation />
       </section>
 
       <SelectedWork />

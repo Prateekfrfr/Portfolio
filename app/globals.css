@@ -321,6 +321,164 @@ summary:focus-visible {
   line-height: 1.07;
 }
 
+.hero-eyebrow {
+  margin: 0 0 20px;
+  color: var(--affected);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 13px;
+  letter-spacing: .035em;
+}
+
+.hero-constellation {
+  min-width: 0;
+  margin: 0;
+  perspective: 1000px;
+}
+
+.constellation-scene {
+  position: relative;
+  min-height: 440px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  background: radial-gradient(ellipse at 51% 50%, color-mix(in srgb, var(--raised) 76%, transparent), transparent 69%);
+  isolation: isolate;
+}
+
+.constellation-scene::before,
+.constellation-scene::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+}
+
+.constellation-scene::before {
+  background-image: radial-gradient(var(--muted) .7px, transparent .7px);
+  background-size: 27px 27px;
+  opacity: .14;
+  mask-image: linear-gradient(135deg, transparent 6%, #000 40%, #000 67%, transparent 98%);
+}
+
+.constellation-scene::after {
+  inset: 17% 11%;
+  border: 1px solid color-mix(in srgb, var(--hairline) 74%, transparent);
+  transform: rotateX(62deg) rotateZ(-11deg) scale(1.2);
+}
+
+.constellation-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: translate3d(var(--pointer-x, 0), var(--pointer-y, 0), 0) rotateX(var(--pointer-rotate-x, 0)) rotateY(var(--pointer-rotate-y, 0));
+  transition: transform 700ms var(--ease-out);
+}
+
+.constellation-links path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--secondary) 42%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 3 7;
+  vector-effect: non-scaling-stroke;
+}
+
+.constellation-links .constellation-link-accent {
+  stroke: var(--affected);
+  stroke-dasharray: 1 8;
+  animation: constellation-flow 10s linear infinite;
+}
+
+.constellation-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60%;
+  aspect-ratio: 1.55;
+  border: 1px solid color-mix(in srgb, var(--affected) 29%, transparent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-19deg) rotateX(64deg);
+  box-shadow: 0 0 48px color-mix(in srgb, var(--affected) 6%, transparent);
+  transition: transform 650ms var(--ease-out);
+}
+
+.orbit-two {
+  width: 42%;
+  aspect-ratio: 1.16;
+  border-color: color-mix(in srgb, var(--changed) 26%, transparent);
+  transform: translate(-50%, -50%) rotate(48deg) rotateX(64deg);
+}
+
+.constellation-point {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secondary);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: clamp(9px, .85vw, 11px);
+  letter-spacing: .03em;
+  white-space: nowrap;
+  animation: constellation-drift 5s ease-in-out infinite;
+  text-shadow: 0 2px 12px var(--page);
+}
+
+.constellation-point i,
+.constellation-core i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--affected);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--affected) 75%, transparent);
+}
+
+.point-interface i,
+.point-tools i { background: var(--changed); }
+.point-ideas i { background: var(--tests); }
+.point-people i { background: var(--secondary); }
+
+.constellation-core {
+  position: absolute;
+  top: 48%;
+  left: 49%;
+  display: grid;
+  width: 55px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--affected) 50%, var(--hairline));
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  color: var(--text);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 12px;
+  box-shadow: 0 0 45px color-mix(in srgb, var(--affected) 12%, transparent), inset 0 0 24px color-mix(in srgb, var(--affected) 8%, transparent);
+  transform: translate(-50%, -50%);
+}
+
+.constellation-core i { position: absolute; top: 4px; right: 4px; width: 5px; height: 5px; }
+
+.constellation-coordinate {
+  position: absolute;
+  color: var(--muted);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 9px;
+  letter-spacing: .07em;
+}
+
+.coordinate-one { top: 18px; left: 20px; }
+.coordinate-two { right: 20px; bottom: 18px; }
+
+.hero-constellation figcaption {
+  padding-top: 11px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@keyframes constellation-drift { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@keyframes constellation-flow { to { stroke-dashoffset: -90; } }
+
 .hero-intro {
   max-width: 535px;
   margin: 24px 0 0;
@@ -2239,4 +2397,64 @@ summary:focus-visible {
       to { opacity: 1; transform: translateY(0); }
     }
   }
+}
+
+.impact-project-visuals {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(300px, .82fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 52px);
+  margin-top: 24px;
+}
+.impact-project-visuals .hero-graph { width: 100%; margin: 0; }
+.impact-project-visuals .graph-stage { height: clamp(290px, 28vw, 370px); }
+.impact-project-visuals .repo-floor { top: 7%; }
+.impact-project-visuals .graph-caption { min-height: 72px; }
+
+.screenwave-workspace { display: grid; min-height: 344px; grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr); }
+.screenplay-page { position: relative; margin: 20px 0 20px 24px; padding: 16px 17px 12px; border: 1px solid var(--hairline); background: color-mix(in srgb, var(--page) 72%, var(--card)); box-shadow: 0 12px 32px rgb(0 0 0 / 9%); }
+.screenplay-page-head, .story-graph-label { display: flex; justify-content: space-between; color: var(--muted); font: 9px var(--font-plex-mono), monospace; letter-spacing: .055em; }
+.screenplay-page-head i { font-style: normal; }
+.slugline { margin: 21px 0 11px; color: var(--secondary); font: 9px var(--font-plex-mono), monospace; }
+.script-direction { margin: 0 0 15px; color: var(--secondary); font-size: 11px; line-height: 1.45; }
+.character-cue { margin: 8px 0 2px 23%; color: var(--affected); font: 9px var(--font-plex-mono), monospace; }
+.dialogue-line { max-width: 80%; margin: 0 auto 9px; color: var(--text); font-size: 10px; line-height: 1.45; }
+.script-highlight { margin: 8px -6px 0; padding: 5px 6px; border-left: 2px solid var(--changed); background: color-mix(in srgb, var(--changed) 9%, transparent); color: var(--secondary); font-size: 9px; line-height: 1.4; }
+.story-graph { position: relative; min-width: 0; overflow: hidden; background-image: radial-gradient(var(--muted) .6px, transparent .6px); background-size: 18px 18px; background-position: 9px 8px; }
+.story-graph svg { position: absolute; inset: 7% 2% 10%; width: 96%; height: 83%; }
+.story-graph svg path { fill: none; stroke: color-mix(in srgb, var(--secondary) 40%, transparent); stroke-width: 1; stroke-dasharray: 3 5; vector-effect: non-scaling-stroke; }
+.story-graph svg .story-graph-flow { stroke: var(--affected); stroke-dasharray: 1 8; animation: constellation-flow 8s linear infinite; }
+.story-node { position: absolute; display: inline-flex; align-items: center; gap: 5px; padding: 5px 6px; border: 1px solid var(--hairline); border-radius: 3px; background: var(--card); color: var(--secondary); font: 8px var(--font-plex-mono), monospace; white-space: nowrap; animation: story-node-arrive 550ms var(--ease-out) both; }
+.story-node i { width: 5px; height: 5px; border-radius: 50%; background: var(--affected); }
+.story-node-scene i { background: var(--tests); }
+.story-node-object i, .story-node-event i { background: var(--changed); }
+.story-graph-label { position: absolute; right: 12px; bottom: 10px; left: 12px; }
+.story-graph-label b { color: var(--secondary); font-weight: 400; }
+.screenwave-footer { display: flex; min-height: 42px; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; border-top: 1px solid var(--hairline); color: var(--muted); font: 10px var(--font-plex-mono), monospace; }
+.screenwave-footer span:first-child { display: flex; align-items: center; gap: 7px; }
+.screenwave-footer i { width: 6px; height: 6px; border-radius: 50%; background: var(--affected); }
+@keyframes story-node-arrive { from { opacity: 0; transform: translateY(7px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (max-width: 980px) {
+  .impact-project-visuals { grid-template-columns: 1fr; }
+  .impact-project-visuals .graph-stage { height: 340px; }
+}
+@media (max-width: 600px) {
+  .hero-eyebrow { margin-bottom: 13px; font-size: 11px; }
+  .constellation-scene { min-height: 300px; }
+  .constellation-point { font-size: 8px; }
+  .coordinate-one, .coordinate-two { font-size: 7px; }
+  .impact-project-visuals { gap: 22px; margin-top: 17px; }
+  .impact-project-visuals .graph-stage { height: 310px; }
+  .screenwave-workspace { min-height: 285px; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+  .screenplay-page { margin: 13px 0 13px 12px; padding: 12px 9px 9px; }
+  .script-direction { font-size: 9px; }
+  .story-node { gap: 3px; padding: 4px; font-size: 6px; }
+  .screenwave-footer { min-height: 38px; padding-inline: 9px; font-size: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .constellation-links .constellation-link-accent, .story-graph svg .story-graph-flow { animation: none; }
+  .constellation-point { animation: none; }
+  .story-node { animation: none; }
 }
