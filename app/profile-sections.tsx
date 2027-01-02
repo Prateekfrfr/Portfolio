@@ -9,7 +9,7 @@ export function ProfileSections() {
           <article className="timeline-entry">
             <p className="timeline-date">Aug 2026 to Nov 2026</p>
             <div className="timeline-main">
-              <h3>Freelance full-stack developer, <a href="https://growwfy.com/" target="_blank" rel="noopener noreferrer">Growwfy</a></h3>
+              <h3>Freelance full-stack developer</h3>
               <p>Developed and maintained responsive client websites, covering frontend interfaces and backend functionality. Fixed bugs on both sides and shipped feature improvements.</p>
             </div>
           </article>
@@ -34,7 +34,7 @@ export function ProfileSections() {
       <section className="skills-section content-section" data-stage="base" aria-labelledby="skills-title">
         <h2 id="skills-title">Toolkit</h2>
         <dl className="skills-list">
-          <div><dt>Languages</dt><dd>JavaScript, TypeScript, C++</dd></div>
+          <div><dt>Languages</dt><dd>JavaScript, TypeScript, Python</dd></div>
           <div><dt>Frontend</dt><dd>React, Next.js, HTML, CSS, Tailwind CSS</dd></div>
           <div><dt>Backend</dt><dd>Node.js, Express.js, REST APIs, JWT, Socket.IO</dd></div>
           <div><dt>Databases</dt><dd>MongoDB, PostgreSQL, MySQL</dd></div>
