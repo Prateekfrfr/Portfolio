@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { projects } from "./projects";
 
@@ -36,7 +35,7 @@ export function ImpactGraphStage() {
   return (
     <section
       className="impact-stage"
-      id="work"
+      id={project.slug}
       data-stage="impact"
       aria-labelledby="impact-stage-title"
       ref={stage}
@@ -50,10 +49,9 @@ export function ImpactGraphStage() {
             {stageStack.map((item) => <li key={item}>{item}</li>)}
           </ul>
           <div className="impact-stage-actions">
-            <Link className="impact-stage-button impact-stage-button-primary" href={`/work/${project.slug}`}>Case study <span aria-hidden="true">↗</span></Link>
+            <a className="impact-stage-button impact-stage-button-primary" href={project.href} target="_blank" rel="noopener noreferrer">GitHub repo <span aria-hidden="true">↗</span></a>
             <a className="impact-stage-button impact-stage-button-secondary" href={project.demoVideo} target="_blank" rel="noopener noreferrer">Watch demo <span aria-hidden="true">↗</span></a>
           </div>
-          <a className="impact-repository-link" href={project.href} target="_blank" rel="noopener noreferrer">Project repository ↗</a>
         </div>
         <div className="impact-stage-visual-wrap">
           {loadVisual ? <ImpactGraphVisual /> : <div className="impact-visual-placeholder" aria-hidden="true" />}

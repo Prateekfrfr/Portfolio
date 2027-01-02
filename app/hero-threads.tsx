@@ -430,7 +430,7 @@ export function HeroThreads() {
             {projects.slice(0, 4).map((project, index) => (
               <a
                 className={`thread-label thread-label-${index + 1}`}
-                href={`#project-${project.slug}`}
+                href={`#${project.slug}`}
                 key={project.slug}
                 ref={(element) => { labels.current[index] = element; }}
                 style={{ "--thread-color": `var(--hero-thread-${names[index]})`, "--thread-lane": `${lanes[index] * 100}%` } as CSSProperties}

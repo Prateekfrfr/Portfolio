@@ -3,9 +3,8 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { Flip } from "gsap/Flip";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(Flip, ScrollTrigger);
+gsap.registerPlugin(Flip);
 
 const versions = [
   {
@@ -86,12 +85,12 @@ export function ArenaVisual({ active }: Props) {
     pendingFlip.current = null;
     if (!snapshot || !code.current || reducedMotion) return;
     const tween = Flip.from(snapshot, {
-      duration: 0.55,
+      duration: 0.42,
       ease: "power2.inOut",
       absolute: true,
-      stagger: 0.004,
-      onEnter: (elements) => gsap.fromTo(elements, { opacity: 0, y: -5 }, { opacity: 1, y: 0, duration: 0.2, stagger: 0.002 }),
-      onLeave: (elements) => gsap.to(elements, { opacity: 0, y: 12, duration: 0.24, stagger: 0.002 }),
+      stagger: 0.001,
+      onEnter: (elements) => gsap.fromTo(elements, { opacity: 0, y: -5 }, { opacity: 1, y: 0, duration: 0.2, stagger: 0.001 }),
+      onLeave: (elements) => gsap.to(elements, { opacity: 0, y: 12, duration: 0.24, stagger: 0.001 }),
     });
     return () => { tween.kill(); };
   }, [versionIndex, reducedMotion]);
@@ -133,45 +132,14 @@ export function ArenaVisual({ active }: Props) {
   useLayoutEffect(() => {
     const target = root.current;
     if (!target || reducedMotion) return;
-    const stageElement = target.closest<HTMLElement>(".project-stage");
-    const desktop = window.matchMedia("(min-width: 900px)");
-    const createTimeline = () => {
-      autoTimeline.current?.kill();
-      autoTimeline.current = null;
-      if (desktop.matches) {
-        const trigger = ScrollTrigger.create({
-          id: "arena-round-scroll",
-          trigger: stageElement ?? target,
-          start: "top top",
-          end: "+=120%",
-          pin: stageElement ?? target,
-          scrub: 0.4,
-          onUpdate: (self) => changeVersion(Math.min(3, Math.floor(self.progress * 3.999))),
-        });
-        return () => { trigger.kill(); };
-      }
-      const timeline = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 0.8 });
-      [[1, 1.65], [2, 6.9], [3, 9], [0, 16]].forEach(([version, at]) => {
-        timeline.call(() => changeVersion(version), undefined, at);
-      });
-      autoTimeline.current = timeline;
-      return () => {
-        timeline.kill();
-        if (autoTimeline.current === timeline) autoTimeline.current = null;
-      };
-    };
-    let currentCleanup = createTimeline();
-    const handleBreakpoint = () => {
-      currentCleanup?.();
-      ScrollTrigger.getById("arena-round-scroll")?.kill();
-      currentCleanup = createTimeline();
-    };
-    desktop.addEventListener("change", handleBreakpoint);
+    const timeline = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 0.8 });
+    [[1, 1.65], [2, 4], [3, 6], [0, 8.5]].forEach(([version, at]) => {
+      timeline.call(() => changeVersion(version), undefined, at);
+    });
+    autoTimeline.current = timeline;
     return () => {
-      desktop.removeEventListener("change", handleBreakpoint);
-      currentCleanup?.();
-      ScrollTrigger.getById("arena-round-scroll")?.kill();
-      autoTimeline.current?.kill();
+      timeline.kill();
+      if (autoTimeline.current === timeline) autoTimeline.current = null;
     };
   }, [changeVersion, reducedMotion]);
 
@@ -182,11 +150,6 @@ export function ArenaVisual({ active }: Props) {
   }, [active]);
 
   const replay = () => {
-    const trigger = ScrollTrigger.getById("arena-round-scroll");
-    if (window.matchMedia("(min-width: 900px)").matches && trigger) {
-      window.scrollTo({ top: trigger.start + 1, behavior: "smooth" });
-      return;
-    }
     changeVersion(0);
     autoTimeline.current?.restart();
   };

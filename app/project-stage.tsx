@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { projects } from "./projects";
 
@@ -22,17 +21,14 @@ const stageContent = {
   arena: {
     title: "Fewest bytes wins.",
     summary: "Private rooms to solve the same challenge, compare compact solutions and replay a round.",
-    demo: true,
   },
   pulse: {
     title: "Know when an API goes down.",
     summary: "Checks endpoints, manages incidents and publishes status pages.",
-    demo: true,
   },
   screenwave: {
     title: "Write a screenplay together.",
     summary: "Script editing, real-time writing and AI story analysis.",
-    demo: false,
   },
 } as const;
 
@@ -84,13 +80,16 @@ function ProjectStage({ kind }: { kind: keyof typeof stageContent }) {
             {project.stack.slice(0, 4).map((item) => <li key={item}>{item}</li>)}
           </ul>
           <div className="project-stage-actions">
-            <Link className="project-stage-button project-stage-button-primary" href={`/work/${project.slug}`}>Case study <span aria-hidden="true">↗</span></Link>
-            {content.demo && project.demoVideo ? (
-              <a className="project-stage-button project-stage-button-secondary" href={project.demoVideo} target="_blank" rel="noopener noreferrer">Watch demo <span aria-hidden="true">↗</span></a>
-            ) : null}
+            <a className="project-stage-button project-stage-button-primary" href={project.href} target="_blank" rel="noopener noreferrer">GitHub repo <span aria-hidden="true">↗</span></a>
+            <a
+              className="project-stage-button project-stage-button-secondary"
+              href={project.demoVideo ?? `#${project.slug}-demo`}
+              target={project.demoVideo ? "_blank" : undefined}
+              rel={project.demoVideo ? "noopener noreferrer" : undefined}
+            >Watch demo <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div className="project-stage-demo-wrap" ref={demo}>
+        <div className="project-stage-demo-wrap" id={`${project.slug}-demo`} ref={demo}>
           {loaded ? (
             kind === "arena" ? <ArenaVisual active={active} />
               : kind === "pulse" ? <PulseVisual active={active} />
