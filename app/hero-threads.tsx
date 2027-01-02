@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const sampleCount = 120;
 const lanes = [0.18, 0.39, 0.61, 0.82];
-const names = ["impact", "arena", "pulse", "screenwave"] as const;
+const names = projects.map((project) => project.visual);
 
 type DrawValue = { value: number };
 type ThreadLine = {
@@ -288,7 +288,7 @@ export function HeroThreads() {
 
     const titleLines = gsap.utils.toArray<HTMLElement>(".hero-title-line", root);
     const copy = root.querySelector<HTMLElement>(".hero-copy");
-    const reveal = root.querySelector<HTMLElement>(".hero-impact-reveal");
+    const reveal = root.querySelector<HTMLElement>(".hero-project-reveal");
     const labelNodes = labels.current.filter((label): label is HTMLAnchorElement => Boolean(label));
     const media = gsap.matchMedia();
 
@@ -445,7 +445,7 @@ export function HeroThreads() {
           </nav>
         </div>
       </div>
-      <div className="hero-impact-reveal" aria-hidden="true" />
+      <div className="hero-project-reveal" aria-hidden="true" />
     </section>
   );
 }

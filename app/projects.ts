@@ -77,6 +77,7 @@ export const projects: PortfolioProject[] = [
     summary: "A collaborative screenplay workspace that brings script editing, real-time writing, AI story analysis, and visual narrative exploration together.",
     stack: ["React", "Vite", "Node.js", "Express", "Socket.IO", "FastAPI", "MongoDB", "Neo4j", "Chroma"],
     href: "https://github.com/Prateekfrfr/ScreenWave",
+    demoVideo: "/demos/sceneweave-demo.mp4",
     visual: "screenwave",
     notes: [
       "The React and Vite client owns the dashboard, editor, story graph, and AI chat surfaces. It communicates with the Express service over HTTP for application operations and Socket.IO for collaborative editing events.",

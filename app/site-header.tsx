@@ -41,7 +41,7 @@ export function SiteHeader({ basePath = "" }: { basePath?: string }) {
       if (stage) element.dataset.stage = stage;
     }, { rootMargin: "-46% 0px -46% 0px", threshold: 0 });
 
-    document.querySelectorAll<HTMLElement>("[data-stage]:not(.impact-stage)").forEach((stage) => observer.observe(stage));
+    document.querySelectorAll<HTMLElement>("[data-stage]:not(.site-header)").forEach((stage) => observer.observe(stage));
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       observer.disconnect();
