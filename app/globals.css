@@ -2955,7 +2955,7 @@ html { overflow-x: clip; scroll-padding-top: 74px; }
   transform: translateY(-50%);
 }
 .thread-label:focus-visible { border-radius: 2px; outline-color: currentColor; }
-.hero-impact-reveal { position: absolute; z-index: 3; inset: 0; visibility: hidden; background: var(--impact-stage-bg); pointer-events: none; }
+.hero-impact-reveal { position: absolute; z-index: 3; inset: 0 auto 0 50%; width: 100vw; margin-left: -50vw; visibility: hidden; background: var(--impact-stage-bg); pointer-events: none; }
 
 .impact-stage { background: var(--impact-stage-bg); color: var(--impact-stage-ink); }
 .impact-stage-kicker { color: color-mix(in srgb, var(--impact-stage-ink) 78%, transparent); }
