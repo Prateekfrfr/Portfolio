@@ -13,6 +13,10 @@ const PulseVisual = dynamic(
   () => import("./pulse-visual").then((module) => module.PulseVisual),
   { ssr: false, loading: () => <div className="project-demo-placeholder" aria-hidden="true" /> },
 );
+const SceneweaveVisual = dynamic(
+  () => import("./sceneweave-visual").then((module) => module.SceneweaveVisual),
+  { ssr: false, loading: () => <div className="project-demo-placeholder" aria-hidden="true" /> },
+);
 
 const stageContent = {
   arena: {
@@ -25,6 +29,11 @@ const stageContent = {
     summary: "Checks endpoints, manages incidents and publishes status pages.",
     demo: true,
   },
+  screenwave: {
+    title: "Write a screenplay together.",
+    summary: "Script editing, real-time writing and AI story analysis.",
+    demo: false,
+  },
 } as const;
 
 export function ArenaStage() {
@@ -33,6 +42,9 @@ export function ArenaStage() {
 
 export function PulseStage() {
   return <ProjectStage kind="pulse" />;
+}
+export function SceneweaveStage() {
+  return <ProjectStage kind="screenwave" />;
 }
 
 function ProjectStage({ kind }: { kind: keyof typeof stageContent }) {
@@ -80,7 +92,9 @@ function ProjectStage({ kind }: { kind: keyof typeof stageContent }) {
         </div>
         <div className="project-stage-demo-wrap" ref={demo}>
           {loaded ? (
-            kind === "arena" ? <ArenaVisual active={active} /> : <PulseVisual active={active} />
+            kind === "arena" ? <ArenaVisual active={active} />
+              : kind === "pulse" ? <PulseVisual active={active} />
+                : <SceneweaveVisual active={active} />
           ) : <div className="project-demo-placeholder" aria-hidden="true" />}
         </div>
       </div>
