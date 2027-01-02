@@ -26,8 +26,8 @@ export function ProfileSections() {
       <section id="about" className="about-section content-section" data-stage="base" aria-labelledby="about-title">
         <h2 id="about-title">About</h2>
         <div className="about-content">
-          <p>I learn how things work by making something real, then following the questions that show up. Sometimes that means tracing a request through a backend, sometimes working out why one small interface detail feels off.</p>
-          <p>Away from the editor: poems, stories and a chessboard.</p>
+          <p>Third-year Computer Science student at Maharaja Agrasen Institute of Technology, with an 8.7 CGPA and a mind drawn to building things that make you think. From full-stack applications to GraphRAG systems, I work across the layers of technology, turning tangled logic into tangible ideas.</p>
+          <p>Beyond bits and binaries, I enjoy writing, reading, and playing chess.</p>
         </div>
       </section>
 
