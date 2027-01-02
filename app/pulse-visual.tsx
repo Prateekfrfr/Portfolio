@@ -80,6 +80,7 @@ export function PulseVisual({ active }: { active: boolean }) {
     }, undefined, 6.5);
     sequence.call(() => setIncidentOpen(false), undefined, 7.05);
     sequence.call(() => setLatencyIndex(3), undefined, 7.2);
+    sequence.to({}, { duration: 1.8, ease: "none" }, 7.2);
     sequence.eventCallback("onRepeat", clearVisual);
     timeline.current = sequence;
     return () => {
