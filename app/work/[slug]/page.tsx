@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense, ViewTransition } from "react";
 import { SiteHeader } from "../../site-header";
 import { projects } from "../../projects";
+import { DemoVideo } from "../../demo-video";
 
 type CaseStudyPageProps = {
   params: Promise<{ slug: string }>;
@@ -59,7 +60,7 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
           </section>
         </div>
         <div className="case-study-actions">
-          {project.demoUrl && <a className="button button-secondary" href={project.demoUrl} target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a>}
+          <DemoVideo project={project} />
           <a className="button button-primary" href={project.href} target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a>
           <Link className="button button-secondary" href="/#work">All projects</Link>
         </div>
