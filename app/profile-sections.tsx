@@ -3,13 +3,13 @@ import { CopyEmailButton } from "./copy-email-button";
 export function ProfileSections() {
   return (
     <>
-      <section id="experience" className="experience-section content-section" aria-labelledby="experience-title">
+      <section id="experience" className="experience-section content-section" data-stage="base" aria-labelledby="experience-title">
         <h2 id="experience-title">Experience</h2>
         <div className="experience-content">
           <article className="timeline-entry">
             <p className="timeline-date">Aug 2026 to Nov 2026</p>
             <div className="timeline-main">
-              <h3>Freelance full-stack developer, <a href="https://growwfy.com/" target="_blank" rel="noopener noreferrer">Growwfy</a></h3>
+              <h3>Freelance full-stack developer</h3>
               <p>Developed and maintained responsive client websites, covering frontend interfaces and backend functionality. Fixed bugs on both sides and shipped feature improvements.</p>
             </div>
           </article>
@@ -23,7 +23,7 @@ export function ProfileSections() {
         </div>
       </section>
 
-      <section id="about" className="about-section content-section" aria-labelledby="about-title">
+      <section id="about" className="about-section content-section" data-stage="base" aria-labelledby="about-title">
         <h2 id="about-title">About</h2>
         <div className="about-content">
           <p>I learn how things work by making something real, then following the questions that show up. Sometimes that means tracing a request through a backend, sometimes working out why one small interface detail feels off.</p>
@@ -31,10 +31,10 @@ export function ProfileSections() {
         </div>
       </section>
 
-      <section className="skills-section content-section" aria-labelledby="skills-title">
+      <section className="skills-section content-section" data-stage="base" aria-labelledby="skills-title">
         <h2 id="skills-title">Toolkit</h2>
         <dl className="skills-list">
-          <div><dt>Languages</dt><dd>JavaScript, TypeScript, C++</dd></div>
+          <div><dt>Languages</dt><dd>JavaScript, TypeScript, Python</dd></div>
           <div><dt>Frontend</dt><dd>React, Next.js, HTML, CSS, Tailwind CSS</dd></div>
           <div><dt>Backend</dt><dd>Node.js, Express.js, REST APIs, JWT, Socket.IO</dd></div>
           <div><dt>Databases</dt><dd>MongoDB, PostgreSQL, MySQL</dd></div>
@@ -43,7 +43,7 @@ export function ProfileSections() {
         </dl>
       </section>
 
-      <section id="contact" className="contact-section" aria-labelledby="contact-title">
+      <section id="contact" className="contact-section" data-stage="base" aria-labelledby="contact-title">
         <h2 id="contact-title">Have an engineering<br className="contact-break" /> problem in mind?</h2>
         <p className="contact-copy">I&apos;m open to software engineering internships and to building with people.</p>
         <div className="contact-links">
