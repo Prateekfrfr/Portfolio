@@ -360,7 +360,7 @@ export function HeroThreads() {
           ease: "none",
           scrollTrigger: {
             trigger: root,
-            start: "top top+=74px",
+            start: "top top",
             end: "bottom 55%",
             scrub: 0.35,
             invalidateOnRefresh: true,
@@ -386,7 +386,7 @@ export function HeroThreads() {
 
         const pin = ScrollTrigger.create({
           trigger: root,
-          start: "top top+=74px",
+          start: "top top",
           end: "+=90%",
           pin: root,
           pinSpacing: "margin",

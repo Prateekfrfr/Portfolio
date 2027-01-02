@@ -60,7 +60,7 @@
 }
 
 html {
-  scroll-padding-top: 88px;
+  scroll-padding-top: 0;
   background: var(--page);
 }
 
@@ -98,7 +98,7 @@ summary:focus-visible {
 }
 
 .site-header {
-  position: sticky;
+  position: relative;
   z-index: 20;
   top: 0;
   display: grid;
@@ -923,7 +923,7 @@ summary:focus-visible {
 .content-section,
 .contact-section {
   border-top: 1px solid var(--hairline);
-  scroll-margin-top: 78px;
+  scroll-margin-top: 24px;
 }
 
 .work-section {
@@ -3167,7 +3167,7 @@ summary:focus-visible {
   .impact-replay { font-size: 11px; }
 }
 
-html { overflow-x: clip; scroll-padding-top: 74px; }
+html { overflow-x: clip; scroll-padding-top: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .site-header,

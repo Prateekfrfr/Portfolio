@@ -21,7 +21,7 @@ export function MotionRuntime() {
       const target = document.getElementById(id);
       if (!target) return;
       window.history.replaceState(null, "", `#${id}`);
-      if (lenisRef.current && !preference.matches) lenisRef.current.scrollTo(target, { offset: -88 });
+      if (lenisRef.current && !preference.matches) lenisRef.current.scrollTo(target, { offset: -24 });
       else target.scrollIntoView({ behavior: "auto", block: "start" });
     };
     window.addEventListener("portfolio-command-scroll", handleCommandScroll);
