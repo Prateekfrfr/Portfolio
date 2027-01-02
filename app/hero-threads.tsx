@@ -151,13 +151,14 @@ export function HeroThreads() {
     const paint = (timestamp: number) => {
       if (destroyed || !width || !height) return;
       if (!timing.current.startedAt) timing.current.startedAt = timestamp;
-      const seconds = reduced.current ? 0 : (timestamp - timing.current.startedAt) / 1000;
+      const mobile = width < 768;
+      const seconds = reduced.current || mobile ? 0 : (timestamp - timing.current.startedAt) / 1000;
       const step = timing.current.lastFrame ? Math.min(50, Math.max(0, timestamp - timing.current.lastFrame)) : 16;
       timing.current.lastFrame = timestamp;
       const pointer = width >= 768 && !reduced.current ? cursor.current : null;
       const state = renderState.current;
       const active = activeThread.current;
-      const guideCount = width < 768 ? 10 : 18;
+      const guideCount = mobile ? 0 : 18;
       context.clearRect(0, 0, width, height);
 
       for (const line of lines.current) {
@@ -186,9 +187,12 @@ export function HeroThreads() {
             + 0.28 * Math.sin(Math.PI * 2 * line.f1 * u + line.p1 + 0.25 * line.direction * seconds)
             + 0.16 * Math.sin(Math.PI * 2 * line.f2 * u + line.p2 - 0.18 * line.direction * seconds)
           );
-          const order = smoothstep(state.a, state.b, u);
           const straightY = line.lane * height;
-          let y = tangleY + (straightY - tangleY) * order;
+          const order = mobile && reduced.current ? 1 : smoothstep(state.a, state.b, u);
+          const curveY = mobile
+            ? straightY + height * 0.10 * Math.sin(Math.PI * 2 * 0.8 * u + 0.5)
+            : tangleY;
+          let y = curveY + (straightY - curveY) * order;
           let offset = 0;
           if (pointer) {
             const dx = x - pointer.x;
@@ -347,8 +351,29 @@ export function HeroThreads() {
         }
       });
 
-      const desktop = gsap.matchMedia();
-      desktop.add("(min-width: 768px)", () => {
+      const responsive = gsap.matchMedia();
+      responsive.add("(max-width: 767px)", () => {
+        Object.assign(renderState.current, { a: 0.1, b: 0.5, guideOpacity: 1 });
+        const straighten = gsap.to(renderState.current, {
+          a: -0.4,
+          b: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root,
+            start: "top top+=74px",
+            end: "bottom 55%",
+            scrub: 0.35,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        return () => {
+          straighten.scrollTrigger?.kill();
+          straighten.kill();
+          Object.assign(renderState.current, { a: 0.3, b: 0.68, guideOpacity: 1 });
+        };
+      });
+      responsive.add("(min-width: 768px)", () => {
         const scroll = gsap.timeline({ defaults: { ease: "none" } });
         scroll.to(renderState.current, { a: -0.4, b: 0, duration: 0.6 }, 0);
         scroll.to(renderState.current, { guideOpacity: 0, duration: 0.2 }, 0.6);
@@ -369,23 +394,14 @@ export function HeroThreads() {
           animation: scroll,
           invalidateOnRefresh: true,
           anticipatePin: 1,
-          onToggle: (self) => {
-            if (self.isActive) document.documentElement.dataset.heroPinned = "true";
-            else delete document.documentElement.dataset.heroPinned;
-          },
-          onUpdate: (self) => {
-            const header = document.querySelector<HTMLElement>(".site-header");
-            if (header) header.dataset.stage = self.progress >= 0.995 ? "impact" : "home";
-          },
         });
 
         return () => {
           pin.kill();
-          delete document.documentElement.dataset.heroPinned;
         };
       });
 
-      return () => desktop.revert();
+      return () => responsive.revert();
     });
 
     return () => media.revert();

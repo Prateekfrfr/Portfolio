@@ -66,9 +66,7 @@ function ProjectStage({ kind }: { kind: StageKind }) {
             <a
               className="project-stage-button project-stage-button-secondary"
               href={project.demoVideo ?? `#${project.slug}-demo`}
-              target={project.demoVideo ? "_blank" : undefined}
-              rel={project.demoVideo ? "noopener noreferrer" : undefined}
-            >Watch demo <span aria-hidden="true">↗</span></a>
+            >Watch demo <span aria-hidden="true">→</span></a>
           </div>
         </div>
         <div className="project-stage-demo-wrap" id={`${project.slug}-demo`} ref={demo}>

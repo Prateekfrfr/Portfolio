@@ -2,7 +2,6 @@ import { HeroThreads } from "./hero-threads";
 import { ImpactGraphStage } from "./impactgraph-stage";
 import { ArenaStage, PulseStage, SceneweaveStage } from "./project-stage";
 import { ProfileSections } from "./profile-sections";
-import { ProjectResume } from "./project-resume";
 import { SiteHeader } from "./site-header";
 
 export default function Home() {
@@ -19,7 +18,6 @@ export default function Home() {
       <ArenaStage />
       <PulseStage />
       <SceneweaveStage />
-      <ProjectResume />
       <ProfileSections />
     </main>
   );

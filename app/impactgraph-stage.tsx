@@ -45,7 +45,7 @@ export function ImpactGraphStage() {
           <ProjectIntro project={project} titleId="impact-stage-title" />
           <div className="impact-stage-actions">
             <a className="impact-stage-button impact-stage-button-primary" href={project.href} target="_blank" rel="noopener noreferrer">GitHub repo <span aria-hidden="true">↗</span></a>
-            <a className="impact-stage-button impact-stage-button-secondary" href={project.demoVideo} target="_blank" rel="noopener noreferrer">Watch demo <span aria-hidden="true">↗</span></a>
+            <a className="impact-stage-button impact-stage-button-secondary" href={project.demoVideo}>Watch demo <span aria-hidden="true">→</span></a>
           </div>
         </div>
         <div className="impact-stage-visual-wrap">
