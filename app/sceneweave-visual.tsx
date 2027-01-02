@@ -86,18 +86,18 @@ export function SceneweaveVisual({ active }: { active: boolean }) {
     typeLine("[data-line='asha-first']", 2.22, 1.14, 3);
     typeLine("[data-line='kabir']", 3.02, 1.02, 4);
     typeLine("[data-line='action-two']", 5.12, 0.88, 5);
-    typeLine("[data-line='asha-last']", 7.02, 0.76, 6);
-    sequence.call(() => setRevised(true), undefined, 9.34);
+    typeLine("[data-line='asha-last']", 6.18, 0.76, 6);
+    sequence.call(() => setRevised(true), undefined, 7.15);
     sequence.call(() => {
       if (!phrase) return;
       gsap.to(phrase, { backgroundColor: "#ffe89a", color: "#1f251e", duration: 0.2, ease: "power1.out" });
-    }, undefined, 9.35);
+    }, undefined, 7.16);
     sequence.call(() => {
       if (!phrase) return;
       phrase.textContent = "an hour ago.";
       gsap.to(phrase, { backgroundColor: "transparent", color: "inherit", duration: 0.42, ease: "power1.out" });
-    }, undefined, 10.13);
-    sequence.to(loopHold, { value: 1, duration: 1.45, ease: "none" }, 10.55);
+    }, undefined, 7.8);
+    sequence.to(loopHold, { value: 1, duration: 3.78, ease: "none" }, 8.22);
     sequence.eventCallback("onRepeat", reset);
     timeline.current = sequence;
     return () => {
