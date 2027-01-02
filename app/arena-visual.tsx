@@ -151,7 +151,9 @@ export function ArenaVisual({ active }: Props) {
         return () => { trigger.kill(); };
       }
       const timeline = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 0.8 });
-      [1, 2, 3, 0].forEach((version) => timeline.call(() => changeVersion(version), undefined, `+=1.65`));
+      [[1, 1.65], [2, 6.9], [3, 9], [0, 16]].forEach(([version, at]) => {
+        timeline.call(() => changeVersion(version), undefined, at);
+      });
       autoTimeline.current = timeline;
       return () => {
         timeline.kill();
