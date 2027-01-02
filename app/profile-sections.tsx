@@ -5,12 +5,13 @@ export function ProfileSections() {
     <>
       <section
         id="experience"
-        className="experience-section content-section"
+        className="experience-section content-section profile-scroll-section"
         data-stage="base"
         aria-labelledby="experience-title"
       >
         <h2 id="experience-title">Experience</h2>
         <div className="experience-content">
+          <span className="profile-timeline-track" aria-hidden="true"><span /></span>
           <article className="timeline-entry">
             <p className="timeline-date">Aug 2026 to Nov 2026</p>
             <div className="timeline-main">
@@ -34,7 +35,7 @@ export function ProfileSections() {
 
       <section
         id="about"
-        className="about-section content-section"
+        className="about-section content-section profile-scroll-section"
         data-stage="base"
         aria-labelledby="about-title"
       >
@@ -55,7 +56,7 @@ export function ProfileSections() {
       </section>
 
       <section
-        className="skills-section content-section"
+        className="skills-section content-section profile-scroll-section"
         data-stage="base"
         aria-labelledby="skills-title"
       >
