@@ -180,9 +180,9 @@ export function ArenaVisual({ active }: Props) {
   }, [active]);
 
   const replay = () => {
-    const stageElement = root.current?.closest<HTMLElement>(".project-stage");
-    if (window.matchMedia("(min-width: 900px)").matches && stageElement) {
-      window.scrollTo({ top: stageElement.getBoundingClientRect().top + window.scrollY - 1, behavior: "smooth" });
+    const trigger = ScrollTrigger.getById("arena-round-scroll");
+    if (window.matchMedia("(min-width: 900px)").matches && trigger) {
+      window.scrollTo({ top: trigger.start + 1, behavior: "smooth" });
       return;
     }
     changeVersion(0);

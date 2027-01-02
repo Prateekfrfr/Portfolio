@@ -49,6 +49,7 @@ export function SceneweaveVisual({ active }: { active: boolean }) {
     const cursors = Array.from(surface.querySelectorAll<HTMLElement>("[data-writer-cursor]"));
     const characters = Array.from(surface.querySelectorAll<HTMLElement>(".sceneweave-char"));
     const phrase = surface.querySelector<HTMLElement>("[data-replace-word]");
+    const loopHold = { value: 0 };
     const reset = () => {
       setAnalysisStep(0);
       setRevised(false);
@@ -96,6 +97,7 @@ export function SceneweaveVisual({ active }: { active: boolean }) {
       phrase.textContent = "an hour ago.";
       gsap.to(phrase, { backgroundColor: "transparent", color: "inherit", duration: 0.42, ease: "power1.out" });
     }, undefined, 10.13);
+    sequence.to(loopHold, { value: 1, duration: 1.45, ease: "none" }, 10.55);
     sequence.eventCallback("onRepeat", reset);
     timeline.current = sequence;
     return () => {
