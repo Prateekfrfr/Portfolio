@@ -182,7 +182,7 @@ export function ArenaVisual({ active }: Props) {
   const replay = () => {
     const stageElement = root.current?.closest<HTMLElement>(".project-stage");
     if (window.matchMedia("(min-width: 900px)").matches && stageElement) {
-      window.scrollTo({ top: stageElement.offsetTop - 1, behavior: "smooth" });
+      window.scrollTo({ top: stageElement.getBoundingClientRect().top + window.scrollY - 1, behavior: "smooth" });
       return;
     }
     changeVersion(0);

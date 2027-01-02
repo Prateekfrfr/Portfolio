@@ -9,14 +9,39 @@ const ArenaVisual = dynamic(
   () => import("./arena-visual").then((module) => module.ArenaVisual),
   { ssr: false, loading: () => <div className="project-demo-placeholder" aria-hidden="true" /> },
 );
+const PulseVisual = dynamic(
+  () => import("./pulse-visual").then((module) => module.PulseVisual),
+  { ssr: false, loading: () => <div className="project-demo-placeholder" aria-hidden="true" /> },
+);
 
-const project = projects.find((item) => item.visual === "arena") ?? projects[1];
+const stageContent = {
+  arena: {
+    title: "Fewest bytes wins.",
+    summary: "Private rooms to solve the same challenge, compare compact solutions and replay a round.",
+    demo: true,
+  },
+  pulse: {
+    title: "Know when an API goes down.",
+    summary: "Checks endpoints, manages incidents and publishes status pages.",
+    demo: true,
+  },
+} as const;
 
 export function ArenaStage() {
+  return <ProjectStage kind="arena" />;
+}
+
+export function PulseStage() {
+  return <ProjectStage kind="pulse" />;
+}
+
+function ProjectStage({ kind }: { kind: keyof typeof stageContent }) {
+  const project = projects.find((item) => item.visual === kind) ?? projects[1];
   const stage = useRef<HTMLElement>(null);
   const demo = useRef<HTMLDivElement>(null);
   const [loaded, setLoaded] = useState(false);
   const [active, setActive] = useState(false);
+  const content = stageContent[kind];
 
   useEffect(() => {
     const target = demo.current;
@@ -31,22 +56,32 @@ export function ArenaStage() {
   }, []);
 
   return (
-    <section ref={stage} id={project.slug} className="project-stage project-stage-arena" data-stage="arena" aria-labelledby="arena-stage-title">
+    <section
+      ref={stage}
+      id={project.slug}
+      className={`project-stage project-stage-${kind}`}
+      data-stage={kind}
+      aria-labelledby={`${kind}-stage-title`}
+    >
       <div className="project-stage-inner">
         <div className="project-stage-copy">
           <p className="project-stage-kicker">Project {project.number} / {project.discipline}</p>
-          <h2 id="arena-stage-title">Fewest bytes wins.</h2>
-          <p className="project-stage-summary">Private rooms to solve the same challenge, compare compact solutions and replay a round.</p>
+          <h2 id={`${kind}-stage-title`}>{content.title}</h2>
+          <p className="project-stage-summary">{content.summary}</p>
           <ul className="project-stage-stack" aria-label="Technology stack">
             {project.stack.slice(0, 4).map((item) => <li key={item}>{item}</li>)}
           </ul>
           <div className="project-stage-actions">
             <Link className="project-stage-button project-stage-button-primary" href={`/work/${project.slug}`}>Case study <span aria-hidden="true">↗</span></Link>
-            {project.demoVideo ? <a className="project-stage-button project-stage-button-secondary" href={project.demoVideo} target="_blank" rel="noopener noreferrer">Watch demo <span aria-hidden="true">↗</span></a> : null}
+            {content.demo && project.demoVideo ? (
+              <a className="project-stage-button project-stage-button-secondary" href={project.demoVideo} target="_blank" rel="noopener noreferrer">Watch demo <span aria-hidden="true">↗</span></a>
+            ) : null}
           </div>
         </div>
         <div className="project-stage-demo-wrap" ref={demo}>
-          {loaded ? <ArenaVisual active={active} /> : <div className="project-demo-placeholder" aria-hidden="true" />}
+          {loaded ? (
+            kind === "arena" ? <ArenaVisual active={active} /> : <PulseVisual active={active} />
+          ) : <div className="project-demo-placeholder" aria-hidden="true" />}
         </div>
       </div>
     </section>
