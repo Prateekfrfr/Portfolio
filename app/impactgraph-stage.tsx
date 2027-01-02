@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { projects } from "./projects";
+import { ProjectIntro } from "./project-intro";
 
 const ImpactGraphVisual = dynamic(
   () => import("./impactgraph-visual").then((module) => module.ImpactGraphVisual),
@@ -12,8 +13,7 @@ const ImpactGraphVisual = dynamic(
   },
 );
 
-const project = projects[0];
-const stageStack = project.stack.slice(0, 4);
+const project = projects.find((item) => item.visual === "impact")!;
 
 export function ImpactGraphStage() {
   const stage = useRef<HTMLElement>(null);
@@ -42,12 +42,7 @@ export function ImpactGraphStage() {
     >
       <div className="impact-stage-inner">
         <div className="impact-stage-copy">
-          <p className="impact-stage-kicker">Project 01 / Developer tooling</p>
-          <h2 id="impact-stage-title">See what a pull request touches.</h2>
-          <p className="impact-stage-summary">{project.summary}</p>
-          <ul className="impact-stage-stack" aria-label="Technology stack">
-            {stageStack.map((item) => <li key={item}>{item}</li>)}
-          </ul>
+          <ProjectIntro project={project} titleId="impact-stage-title" />
           <div className="impact-stage-actions">
             <a className="impact-stage-button impact-stage-button-primary" href={project.href} target="_blank" rel="noopener noreferrer">GitHub repo <span aria-hidden="true">↗</span></a>
             <a className="impact-stage-button impact-stage-button-secondary" href={project.demoVideo} target="_blank" rel="noopener noreferrer">Watch demo <span aria-hidden="true">↗</span></a>

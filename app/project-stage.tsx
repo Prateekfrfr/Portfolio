@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { projects } from "./projects";
+import { ProjectIntro } from "./project-intro";
 
 const ArenaVisual = dynamic(
   () => import("./arena-visual").then((module) => module.ArenaVisual),
@@ -17,20 +18,7 @@ const SceneweaveVisual = dynamic(
   { ssr: false, loading: () => <div className="project-demo-placeholder" aria-hidden="true" /> },
 );
 
-const stageContent = {
-  arena: {
-    title: "Fewest bytes wins.",
-    summary: "Private rooms to solve the same challenge, compare compact solutions and replay a round.",
-  },
-  pulse: {
-    title: "Know when an API goes down.",
-    summary: "Checks endpoints, manages incidents and publishes status pages.",
-  },
-  screenwave: {
-    title: "Write a screenplay together.",
-    summary: "Script editing, real-time writing and AI story analysis.",
-  },
-} as const;
+type StageKind = "arena" | "pulse" | "screenwave";
 
 export function ArenaStage() {
   return <ProjectStage kind="arena" />;
@@ -43,13 +31,12 @@ export function SceneweaveStage() {
   return <ProjectStage kind="screenwave" />;
 }
 
-function ProjectStage({ kind }: { kind: keyof typeof stageContent }) {
-  const project = projects.find((item) => item.visual === kind) ?? projects[1];
+function ProjectStage({ kind }: { kind: StageKind }) {
+  const project = projects.find((item) => item.visual === kind)!;
   const stage = useRef<HTMLElement>(null);
   const demo = useRef<HTMLDivElement>(null);
   const [loaded, setLoaded] = useState(false);
   const [active, setActive] = useState(false);
-  const content = stageContent[kind];
 
   useEffect(() => {
     const target = demo.current;
@@ -73,12 +60,7 @@ function ProjectStage({ kind }: { kind: keyof typeof stageContent }) {
     >
       <div className="project-stage-inner">
         <div className="project-stage-copy">
-          <p className="project-stage-kicker">Project {project.number} / {project.discipline}</p>
-          <h2 id={`${kind}-stage-title`}>{content.title}</h2>
-          <p className="project-stage-summary">{content.summary}</p>
-          <ul className="project-stage-stack" aria-label="Technology stack">
-            {project.stack.slice(0, 4).map((item) => <li key={item}>{item}</li>)}
-          </ul>
+          <ProjectIntro project={project} titleId={`${kind}-stage-title`} />
           <div className="project-stage-actions">
             <a className="project-stage-button project-stage-button-primary" href={project.href} target="_blank" rel="noopener noreferrer">GitHub repo <span aria-hidden="true">↗</span></a>
             <a
