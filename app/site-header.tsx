@@ -25,6 +25,11 @@ export function SiteHeader({ basePath = "" }: { basePath?: string }) {
     let previousY = window.scrollY;
     const handleScroll = () => {
       const currentY = window.scrollY;
+      if (document.documentElement.dataset.heroPinned === "true") {
+        setHidden(false);
+        previousY = currentY;
+        return;
+      }
       if (currentY < 40 || currentY < previousY - 4) setHidden(false);
       else if (currentY > previousY + 4) setHidden(true);
       previousY = currentY;
@@ -36,7 +41,7 @@ export function SiteHeader({ basePath = "" }: { basePath?: string }) {
       if (stage) element.dataset.stage = stage;
     }, { rootMargin: "-46% 0px -46% 0px", threshold: 0 });
 
-    document.querySelectorAll<HTMLElement>("[data-stage]").forEach((stage) => observer.observe(stage));
+    document.querySelectorAll<HTMLElement>("[data-stage]:not(.impact-stage)").forEach((stage) => observer.observe(stage));
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       observer.disconnect();

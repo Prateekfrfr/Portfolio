@@ -14,7 +14,7 @@ export function SelectedWork() {
       </div>
       <div className="work-index-list">
         {projects.map((project) => (
-          <article className="work-index-item" key={project.slug}>
+          <article className="work-index-item" id={`project-${project.slug}`} key={project.slug}>
             <span className="work-index-number">{project.number}</span>
             <div className="work-index-copy">
               <h3>{project.name}</h3>
