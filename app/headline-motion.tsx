@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { portfolioEase } from "./motion-ease";
@@ -8,31 +8,25 @@ import { portfolioEase } from "./motion-ease";
 gsap.registerPlugin(SplitText);
 
 export function HeadlineMotion() {
-  useEffect(() => {
+  useGSAP(() => {
     const heading = document.querySelector<HTMLElement>("#hero-title");
     if (!heading || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let split: SplitText | undefined;
-    const context = gsap.context(() => {
-      split = SplitText.create(heading, {
-        type: "lines",
-        mask: "lines",
-        autoSplit: true,
-        onSplit: (instance) => gsap.from(instance.lines, {
-          y: 8,
-          autoAlpha: 0,
-          duration: 0.68,
-          stagger: 0.05,
-          ease: portfolioEase,
-        }),
-      });
-    }, heading);
+    const split = SplitText.create(heading, {
+      type: "lines",
+      mask: "lines",
+      autoSplit: true,
+      onSplit: (instance) => gsap.from(instance.lines, {
+        yPercent: 105,
+        autoAlpha: 0,
+        duration: 0.62,
+        stagger: 0.075,
+        ease: portfolioEase,
+      }),
+    });
 
-    return () => {
-      split?.revert();
-      context.revert();
-    };
-  }, []);
+    return () => split?.revert();
+  });
 
   return null;
 }

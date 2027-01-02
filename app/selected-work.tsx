@@ -4,7 +4,7 @@ import { projects } from "./projects";
 
 export function SelectedWork() {
   return (
-    <section id="work" className="work-index content-section" aria-labelledby="work-title">
+    <section id="project-list" className="work-index content-section" data-stage="base" aria-labelledby="work-title">
       <div className="work-index-heading">
         <div>
           <p className="section-kicker">Selected projects</p>

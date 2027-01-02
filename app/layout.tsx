@@ -1,7 +1,27 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Bricolage_Grotesque, Courier_Prime, Instrument_Sans } from "next/font/google";
 import { MotionRuntime } from "./motion-runtime";
 import "./globals.css";
+
+const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const instrument = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-instrument",
+  display: "swap",
+});
+
+const courierPrime = Courier_Prime({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-courier-prime",
+  display: "swap",
+});
 
 const plexSans = localFont({
   src: [
@@ -26,7 +46,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={plexSans.variable + " " + plexMono.variable}>
+    <html lang="en" className={`${display.variable} ${instrument.variable} ${courierPrime.variable} ${plexMono.variable} ${plexSans.variable}`}>
       <body>
         <MotionRuntime />
         {children}
